@@ -44,7 +44,7 @@ spec lumio_framework::lumio_coin {
         let addr = signer::address_of(lumio_framework);
         aborts_if addr != @lumio_framework;
         aborts_if !string::spec_internal_check_utf8(b"Lumio Coin");
-        aborts_if !string::spec_internal_check_utf8(b"APT");
+        aborts_if !string::spec_internal_check_utf8(b"LUM");
         aborts_if exists<MintCapStore>(addr);
         aborts_if exists<coin::CoinInfo<LumioCoin>>(addr);
         aborts_if !exists<aggregator_factory::AggregatorFactory>(addr);

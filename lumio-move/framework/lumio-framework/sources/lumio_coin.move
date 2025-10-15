@@ -42,7 +42,7 @@ module lumio_framework::lumio_coin {
         let (burn_cap, freeze_cap, mint_cap) = coin::initialize_with_parallelizable_supply<LumioCoin>(
             lumio_framework,
             string::utf8(b"Lumio Coin"),
-            string::utf8(b"APT"),
+            string::utf8(b"LUM"),
             8, // decimals
             true, // monitor_supply
         );

@@ -210,7 +210,7 @@ Can only called during genesis to initialize the Lumio coin.
     <b>let</b> (burn_cap, freeze_cap, mint_cap) = <a href="coin.md#0x1_coin_initialize_with_parallelizable_supply">coin::initialize_with_parallelizable_supply</a>&lt;<a href="lumio_coin.md#0x1_lumio_coin_LumioCoin">LumioCoin</a>&gt;(
         lumio_framework,
         <a href="../../lumio-stdlib/../move-stdlib/doc/string.md#0x1_string_utf8">string::utf8</a>(b"Lumio Coin"),
-        <a href="../../lumio-stdlib/../move-stdlib/doc/string.md#0x1_string_utf8">string::utf8</a>(b"APT"),
+        <a href="../../lumio-stdlib/../move-stdlib/doc/string.md#0x1_string_utf8">string::utf8</a>(b"LUM"),
         8, // decimals
         <b>true</b>, // monitor_supply
     );
@@ -534,7 +534,7 @@ Claim the delegated mint capability and destroy the delegated token.
 <b>let</b> addr = <a href="../../lumio-stdlib/../move-stdlib/doc/signer.md#0x1_signer_address_of">signer::address_of</a>(lumio_framework);
 <b>aborts_if</b> addr != @lumio_framework;
 <b>aborts_if</b> !<a href="../../lumio-stdlib/../move-stdlib/doc/string.md#0x1_string_spec_internal_check_utf8">string::spec_internal_check_utf8</a>(b"Lumio Coin");
-<b>aborts_if</b> !<a href="../../lumio-stdlib/../move-stdlib/doc/string.md#0x1_string_spec_internal_check_utf8">string::spec_internal_check_utf8</a>(b"APT");
+<b>aborts_if</b> !<a href="../../lumio-stdlib/../move-stdlib/doc/string.md#0x1_string_spec_internal_check_utf8">string::spec_internal_check_utf8</a>(b"LUM");
 <b>aborts_if</b> <b>exists</b>&lt;<a href="lumio_coin.md#0x1_lumio_coin_MintCapStore">MintCapStore</a>&gt;(addr);
 <b>aborts_if</b> <b>exists</b>&lt;<a href="coin.md#0x1_coin_CoinInfo">coin::CoinInfo</a>&lt;<a href="lumio_coin.md#0x1_lumio_coin_LumioCoin">LumioCoin</a>&gt;&gt;(addr);
 <b>aborts_if</b> !<b>exists</b>&lt;<a href="aggregator_factory.md#0x1_aggregator_factory_AggregatorFactory">aggregator_factory::AggregatorFactory</a>&gt;(addr);

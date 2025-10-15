@@ -145,7 +145,7 @@ pub fn decode_key<T: DeserializeOwned + ValidCryptoMaterial>(
     T::from_encoded_string(str).map_err(|_| ApiError::deserialization_failed(type_name))
 }
 
-const APT_SYMBOL: &str = "APT";
+const APT_SYMBOL: &str = "LUM";
 const APT_DECIMALS: u8 = 8;
 
 /// Provides the [Currency] for 0x1::lumio_coin::LumioCoin aka APT
