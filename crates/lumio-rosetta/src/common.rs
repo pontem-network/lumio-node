@@ -148,7 +148,7 @@ pub fn decode_key<T: DeserializeOwned + ValidCryptoMaterial>(
 const LUM_SYMBOL: &str = "LUM";
 const LUM_DECIMALS: u8 = 8;
 
-/// Provides the [Currency] for 0x1::lumio_coin::LumioCoin aka APT
+/// Provides the [Currency] for 0x1::lumio_coin::LumioCoin aka LUM
 ///
 /// Note that 0xA is the address for FA, but it has to be skipped in order to have backwards compatibility
 pub fn native_coin() -> Currency {
@@ -162,7 +162,7 @@ pub fn native_coin() -> Currency {
     }
 }
 
-/// Provides the [TypeTag] for 0x1::lumio_coin::LumioCoin aka APT
+/// Provides the [TypeTag] for 0x1::lumio_coin::LumioCoin aka LUM
 pub fn native_coin_tag() -> TypeTag {
     TypeTag::Struct(Box::new(StructTag {
         address: AccountAddress::ONE,

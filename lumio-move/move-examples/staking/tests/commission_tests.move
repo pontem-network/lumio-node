@@ -13,7 +13,7 @@ module staking::commission_tests {
 
     const ONE_YEAR_IN_SECONDS: u64 = 31536000;
     const OPERATOR: address = @0x124;
-    // 1 APT = 5.34378710 USD with 8 decimals of precision
+    // 1 LUM = 5.34378710 USD with 8 decimals of precision
     const LUM_PRICE: u128 = 534378710;
 
     fun set_up() {
@@ -66,7 +66,7 @@ module staking::commission_tests {
         commission::set_yearly_commission_amount(manager, 100000);
         assert!(commission::commission_owed() == 0);
 
-        // Mint 0.1 APT. Not enough to cover the min balance for distribution.
+        // Mint 0.1 LUM. Not enough to cover the min balance for distribution.
         mint_apt(10000000);
         timestamp::fast_forward_seconds(ONE_YEAR_IN_SECONDS);
         commission::distribute_commission(manager);
@@ -79,12 +79,12 @@ module staking::commission_tests {
         commission::set_yearly_commission_amount(manager, 100000);
         assert!(commission::commission_owed() == 0);
 
-        // Send APT to the commission contract.
+        // Send LUM to the commission contract.
         let expected_commission_usd = 50000;
         let expected_apt_amount = usd_to_apt(expected_commission_usd);
         mint_apt(expected_apt_amount * 2);
 
-        // Half a year has passed, so the commission owed should be 50,000 USD or ~9356 APT.
+        // Half a year has passed, so the commission owed should be 50,000 USD or ~9356 LUM.
         timestamp::fast_forward_seconds(ONE_YEAR_IN_SECONDS / 2);
         assert!(commission::commission_owed() == expected_commission_usd);
         assert!(commission::commission_owed_in_apt() == expected_apt_amount);
@@ -102,7 +102,7 @@ module staking::commission_tests {
         commission::set_yearly_commission_amount(manager, 100000);
         assert!(commission::commission_owed() == 0);
 
-        // Send APT to the commission contract. But not enough to cover the commission owed
+        // Send LUM to the commission contract. But not enough to cover the commission owed
         let expected_commission_usd = 50000;
         let expected_apt_amount = usd_to_apt(expected_commission_usd);
         mint_apt(expected_apt_amount / 2);

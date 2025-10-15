@@ -105,7 +105,7 @@ module lumio_framework::coin {
     /// The coin converison map is not created yet.
     const ECOIN_CONVERSION_MAP_NOT_FOUND: u64 = 27;
 
-    /// APT pairing is not eanbled yet.
+    /// LUM pairing is not eanbled yet.
     const ELUM_PAIRING_IS_NOT_ENABLED: u64 = 28;
 
     /// The decimals of the coin is too large.
@@ -304,7 +304,7 @@ module lumio_framework::coin {
         };
     }
 
-    /// Create APT pairing by passing `LumioCoin`.
+    /// Create LUM pairing by passing `LumioCoin`.
     public entry fun create_pairing<CoinType>(
         lumio_framework: &signer
     ) acquires CoinConversionMap, CoinInfo {

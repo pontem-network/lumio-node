@@ -105,7 +105,7 @@ if os.environ.get("PROD_DB_FLAGS"):
 else:
     DB_CONFIG_FLAGS = "--enable-storage-sharding"
 
-if os.environ.get("DISABLE_FA_APT"):
+if os.environ.get("DISABLE_FA_LUM"):
     FEATURE_FLAGS = ""
     FA_MIGRATION_COMPLETE = False
 else:

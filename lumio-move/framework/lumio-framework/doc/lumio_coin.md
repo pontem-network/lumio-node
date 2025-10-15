@@ -286,7 +286,7 @@ and accounts have been initialized during genesis.
 
 Can only be called during genesis for tests to grant mint capability to lumio framework and core resources
 accounts.
-Expects account and APT store to be registered before calling.
+Expects account and LUM store to be registered before calling.
 
 
 <pre><code><b>public</b>(<b>friend</b>) <b>fun</b> <a href="lumio_coin.md#0x1_lumio_coin_configure_accounts_for_test">configure_accounts_for_test</a>(lumio_framework: &<a href="../../lumio-stdlib/../move-stdlib/doc/signer.md#0x1_signer">signer</a>, core_resources: &<a href="../../lumio-stdlib/../move-stdlib/doc/signer.md#0x1_signer">signer</a>, mint_cap: <a href="coin.md#0x1_coin_MintCapability">coin::MintCapability</a>&lt;<a href="lumio_coin.md#0x1_lumio_coin_LumioCoin">lumio_coin::LumioCoin</a>&gt;)
@@ -480,7 +480,7 @@ Claim the delegated mint capability and destroy the delegated token.
 
 <tr>
 <td>1</td>
-<td>The native token, APT, must be initialized during genesis.</td>
+<td>The native token, LUM, must be initialized during genesis.</td>
 <td>Medium</td>
 <td>The initialize function is only called once, during genesis.</td>
 <td>Formally verified via <a href="#high-level-req-1">initialize</a>.</td>
@@ -488,7 +488,7 @@ Claim the delegated mint capability and destroy the delegated token.
 
 <tr>
 <td>2</td>
-<td>The APT coin may only be created exactly once.</td>
+<td>The LUM coin may only be created exactly once.</td>
 <td>Medium</td>
 <td>The initialization function may only be called once.</td>
 <td>Enforced through the <a href="https://github.com/lumio-labs/lumio-core/blob/main/lumio-move/framework/lumio-framework/sources/coin.move">coin</a> module, which has been audited.</td>
@@ -496,7 +496,7 @@ Claim the delegated mint capability and destroy the delegated token.
 
 <tr>
 <td>4</td>
-<td>Any type of operation on the APT coin should fail if the user has not registered for the coin.</td>
+<td>Any type of operation on the LUM coin should fail if the user has not registered for the coin.</td>
 <td>Medium</td>
 <td>Coin operations may succeed only on valid user coin registration.</td>
 <td>Enforced through the <a href="https://github.com/lumio-labs/lumio-core/blob/main/lumio-move/framework/lumio-framework/sources/coin.move">coin</a> module, which has been audited.</td>

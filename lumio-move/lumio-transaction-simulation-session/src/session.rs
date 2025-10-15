@@ -223,7 +223,7 @@ impl Session {
         })
     }
 
-    /// Funds an account with APT.
+    /// Funds an account with LUM.
     ///
     /// This counts as a session operation but is not a real transaction, as it modifies the
     /// storage state directly.

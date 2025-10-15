@@ -69,7 +69,7 @@ module lumio_framework::lumio_coin {
 
     /// Can only be called during genesis for tests to grant mint capability to lumio framework and core resources
     /// accounts.
-    /// Expects account and APT store to be registered before calling.
+    /// Expects account and LUM store to be registered before calling.
     public(friend) fun configure_accounts_for_test(
         lumio_framework: &signer,
         core_resources: &signer,

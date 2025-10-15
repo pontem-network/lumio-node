@@ -1236,7 +1236,7 @@ CoinStore is frozen. Coins cannot be deposited or withdrawn
 
 <a id="0x1_coin_ELUM_PAIRING_IS_NOT_ENABLED"></a>
 
-APT pairing is not eanbled yet.
+LUM pairing is not eanbled yet.
 
 
 <pre><code><b>const</b> <a href="coin.md#0x1_coin_ELUM_PAIRING_IS_NOT_ENABLED">ELUM_PAIRING_IS_NOT_ENABLED</a>: u64 = 28;
@@ -1409,7 +1409,7 @@ Get the paired fungible asset metadata object of a coin type. If not exist, retu
 
 ## Function `create_pairing`
 
-Create APT pairing by passing <code>LumioCoin</code>.
+Create LUM pairing by passing <code>LumioCoin</code>.
 
 
 <pre><code><b>public</b> entry <b>fun</b> <a href="coin.md#0x1_coin_create_pairing">create_pairing</a>&lt;CoinType&gt;(lumio_framework: &<a href="../../lumio-stdlib/../move-stdlib/doc/signer.md#0x1_signer">signer</a>)
