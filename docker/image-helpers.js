@@ -183,14 +183,14 @@ export function joinTagSegments(...segments) {
 }
 
 export function assertTagMatchesSourceVersion(imageTag) {
-  const config = toml.parse(fs.readFileSync("aptos-node/Cargo.toml"));
+  const config = toml.parse(fs.readFileSync("lumio-node/Cargo.toml"));
   const configVersion = config.package.version;
   if (!doesTagMatchConfig(imageTag, configVersion)) {
     reportError(`image tag does not match cargo version: ${imageTag} !== ${configVersion}`, { throwOnFailure: true });
   }
 }
 
-const LUMIO_RELEASE_REGEX = /aptos-node-v(\d+\.\d+\.\d+)/;
+const LUMIO_RELEASE_REGEX = /lumio-node-v(\d+\.\d+\.\d+)/;
 
 function doesTagMatchConfig(imageTag, configVersion) {
   if (!LUMIO_RELEASE_REGEX.test(imageTag)) {

@@ -2130,7 +2130,7 @@ impl TransactionOptions {
         let sequence_number = account.sequence_number;
 
         let balance = client
-            .view_apt_account_balance_at_version(sender_address, version)
+            .view_lum_account_balance_at_version(sender_address, version)
             .await
             .map_err(|err| CliError::ApiError(err.to_string()))?
             .into_inner();
@@ -2205,7 +2205,7 @@ impl TransactionOptions {
             .gas_unit_price
             .unwrap_or(DEFAULT_GAS_UNIT_PRICE);
 
-        let balance = state_store.get_apt_balance(sender_address)?;
+        let balance = state_store.get_lum_balance(sender_address)?;
         let max_gas = self.gas_options.max_gas.unwrap_or_else(|| {
             if gas_unit_price == 0 {
                 DEFAULT_MAX_GAS
