@@ -106,7 +106,7 @@ module lumio_framework::coin {
     const ECOIN_CONVERSION_MAP_NOT_FOUND: u64 = 27;
 
     /// APT pairing is not eanbled yet.
-    const EAPT_PAIRING_IS_NOT_ENABLED: u64 = 28;
+    const ELUM_PAIRING_IS_NOT_ENABLED: u64 = 28;
 
     /// The decimals of the coin is too large.
     const ECOIN_DECIMALS_TOO_LARGE: u64 = 29;
@@ -326,7 +326,7 @@ module lumio_framework::coin {
         let type = type_info::type_of<CoinType>();
         if (!table::contains(&map.coin_to_fungible_asset_map, type)) {
             let is_apt = is_apt<CoinType>();
-            assert!(!is_apt || allow_apt_creation, error::invalid_state(EAPT_PAIRING_IS_NOT_ENABLED));
+            assert!(!is_apt || allow_apt_creation, error::invalid_state(ELUM_PAIRING_IS_NOT_ENABLED));
             let metadata_object_cref =
                 if (is_apt) {
                     object::create_sticky_object_at_address(@lumio_framework, @lumio_fungible_asset)

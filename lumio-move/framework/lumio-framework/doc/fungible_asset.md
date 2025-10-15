@@ -997,16 +997,6 @@ Cannot destroy non-empty fungible assets.
 
 
 
-<a id="0x1_fungible_asset_EAPT_NOT_DISPATCHABLE"></a>
-
-Cannot register dispatch hook for APT.
-
-
-<pre><code><b>const</b> <a href="fungible_asset.md#0x1_fungible_asset_EAPT_NOT_DISPATCHABLE">EAPT_NOT_DISPATCHABLE</a>: u64 = 31;
-</code></pre>
-
-
-
 <a id="0x1_fungible_asset_EBALANCE_IS_NOT_ZERO"></a>
 
 Cannot destroy fungible stores with a non-zero balance.
@@ -1154,6 +1144,16 @@ Need to invoke dispatchable_fungible_asset::withdraw/deposit to perform transfer
 
 
 <pre><code><b>const</b> <a href="fungible_asset.md#0x1_fungible_asset_EINVALID_DISPATCHABLE_OPERATIONS">EINVALID_DISPATCHABLE_OPERATIONS</a>: u64 = 28;
+</code></pre>
+
+
+
+<a id="0x1_fungible_asset_ELUM_NOT_DISPATCHABLE"></a>
+
+Cannot register dispatch hook for APT.
+
+
+<pre><code><b>const</b> <a href="fungible_asset.md#0x1_fungible_asset_ELUM_NOT_DISPATCHABLE">ELUM_NOT_DISPATCHABLE</a>: u64 = 31;
 </code></pre>
 
 
@@ -1749,7 +1749,7 @@ Check the requirements for registering a dispatchable function.
     // Cannot register hook for APT.
     <b>assert</b>!(
         <a href="object.md#0x1_object_address_from_constructor_ref">object::address_from_constructor_ref</a>(constructor_ref) != @lumio_fungible_asset,
-        <a href="../../lumio-stdlib/../move-stdlib/doc/error.md#0x1_error_permission_denied">error::permission_denied</a>(<a href="fungible_asset.md#0x1_fungible_asset_EAPT_NOT_DISPATCHABLE">EAPT_NOT_DISPATCHABLE</a>)
+        <a href="../../lumio-stdlib/../move-stdlib/doc/error.md#0x1_error_permission_denied">error::permission_denied</a>(<a href="fungible_asset.md#0x1_fungible_asset_ELUM_NOT_DISPATCHABLE">ELUM_NOT_DISPATCHABLE</a>)
     );
     <b>assert</b>!(
         !<a href="object.md#0x1_object_can_generate_delete_ref">object::can_generate_delete_ref</a>(constructor_ref),
