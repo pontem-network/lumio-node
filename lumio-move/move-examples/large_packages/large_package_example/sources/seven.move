@@ -66,7 +66,7 @@
 ///
 /// ### Lumio Explorer
 ///
-/// - The **[Lumio Explorer](https://explorer.lumiolabs.com/)** is an interface that helps users examine details of the Lumio blockchain, including account information, validators, and transactions.
+/// - The **[Lumio Explorer](https://explorer.aptoslabs.com/)** is an interface that helps users examine details of the Lumio blockchain, including account information, validators, and transactions.
 /// - The Lumio Explorer help users validate their work in Lumio wallets and other tools in the blockchain. Find more details at [Use the Lumio Explorer](../guides/explore-lumio.md).
 ///
 /// ### Lumio Framework
