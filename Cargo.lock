@@ -360,7 +360,7 @@ version = "0.1.0"
 source = "git+https://github.com/aptos-labs/aptos-indexer-processor-sdk.git?tag=aptos-indexer-processor-sdk-v2.1.2#188ba1a37597739a2e503165dec0c3fcc63c89ec"
 dependencies = [
  "anyhow",
- "aptos-moving-average 0.1.0 (git+https://github.com/aptos-labs/aptos-indexer-processor-sdk.git?tag=aptos-indexer-processor-sdk-v2.1.2)",
+ "aptos-moving-average",
  "aptos-protos",
  "aptos-transaction-filter",
  "chrono",
@@ -380,14 +380,6 @@ dependencies = [
 name = "aptos-moving-average"
 version = "0.1.0"
 source = "git+https://github.com/aptos-labs/aptos-indexer-processor-sdk.git?tag=aptos-indexer-processor-sdk-v2.1.2#188ba1a37597739a2e503165dec0c3fcc63c89ec"
-dependencies = [
- "chrono",
-]
-
-[[package]]
-name = "aptos-moving-average"
-version = "0.1.0"
-source = "git+https://github.com/aptos-labs/aptos-indexer-processors.git?rev=62beedc881d1b76632318ceb186ee9065236468e#62beedc881d1b76632318ceb186ee9065236468e"
 dependencies = [
  "chrono",
 ]
@@ -9341,7 +9333,6 @@ name = "lumio-indexer-grpc-cache-worker"
 version = "1.0.0"
 dependencies = [
  "anyhow",
- "aptos-moving-average 0.1.0 (git+https://github.com/aptos-labs/aptos-indexer-processors.git?rev=62beedc881d1b76632318ceb186ee9065236468e)",
  "async-trait",
  "clap 4.5.21",
  "futures",
@@ -9350,6 +9341,7 @@ dependencies = [
  "lumio-indexer-grpc-server-framework",
  "lumio-indexer-grpc-utils",
  "lumio-metrics-core",
+ "lumio-moving-average",
  "lumio-protos",
  "once_cell",
  "prost 0.13.4",
@@ -9369,13 +9361,13 @@ name = "lumio-indexer-grpc-data-service"
 version = "1.0.0"
 dependencies = [
  "anyhow",
- "aptos-moving-average 0.1.0 (git+https://github.com/aptos-labs/aptos-indexer-processors.git?rev=62beedc881d1b76632318ceb186ee9065236468e)",
  "async-trait",
  "clap 4.5.21",
  "futures",
  "lumio-indexer-grpc-server-framework",
  "lumio-indexer-grpc-utils",
  "lumio-metrics-core",
+ "lumio-moving-average",
  "lumio-protos",
  "lumio-transaction-filter",
  "once_cell",
@@ -9447,13 +9439,13 @@ name = "lumio-indexer-grpc-file-store"
 version = "1.0.0"
 dependencies = [
  "anyhow",
- "aptos-moving-average 0.1.0 (git+https://github.com/aptos-labs/aptos-indexer-processors.git?rev=62beedc881d1b76632318ceb186ee9065236468e)",
  "async-trait",
  "clap 4.5.21",
  "futures",
  "lumio-indexer-grpc-server-framework",
  "lumio-indexer-grpc-utils",
  "lumio-metrics-core",
+ "lumio-moving-average",
  "once_cell",
  "redis",
  "serde",
@@ -9487,7 +9479,6 @@ name = "lumio-indexer-grpc-fullnode"
 version = "1.0.0"
 dependencies = [
  "anyhow",
- "aptos-moving-average 0.1.0 (git+https://github.com/aptos-labs/aptos-indexer-processors.git?rev=62beedc881d1b76632318ceb186ee9065236468e)",
  "bcs 0.1.4",
  "bytes",
  "chrono",
@@ -9513,6 +9504,7 @@ dependencies = [
  "lumio-mempool",
  "lumio-mempool-notifications",
  "lumio-metrics-core",
+ "lumio-moving-average",
  "lumio-proptest-helpers",
  "lumio-protos",
  "lumio-runtimes",
@@ -10216,6 +10208,14 @@ dependencies = [
  "sha3 0.9.1",
  "smallvec",
  "tempfile",
+]
+
+[[package]]
+name = "lumio-moving-average"
+version = "0.1.0"
+source = "git+https://github.com/vladimirovmm/lumio-indexer-processors.git?branch=lumio#d3544ad1b00492cfec9a972f1fa8d9306ae55c16"
+dependencies = [
+ "chrono",
 ]
 
 [[package]]
