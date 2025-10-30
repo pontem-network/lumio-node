@@ -11,7 +11,6 @@ server_config:
     - >-
       http://0.0.0.0:50051
   file_store_config:
-    file_store_type: GcsFileStore
-    gcs_file_store_bucket_name: indexer
-    gcs_file_store_service_account_key_path: /home/vmm/projects/pontem/lumio-node/ecosystem/indexer-grpc/serviceaccount.yaml
+    file_store_type: LocalFileStore
+    local_file_store_path: ./tmp-indexer-data
   chain_id: 1
