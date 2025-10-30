@@ -14,6 +14,6 @@ server_config:
   historical_data_service_config: # For historical data service.
     enabled: true
     file_store_config:
-      file_store_type: GcsFileStore
-      gcs_file_store_bucket_name: indexer
-      # gcs_file_store_service_account_key_path: /secrets/indexer-sa-key
+      file_store_config:
+      file_store_type: LocalFileStore
+      local_file_store_path: ./tmp-indexer-data
