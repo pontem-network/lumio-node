@@ -8,7 +8,6 @@ use crate::metrics::{
     PROCESSED_VERSIONS_COUNT_PER_PROCESSOR, SHORT_CONNECTION_COUNT,
 };
 use anyhow::{Context, Result};
-use futures::Stream;
 use lumio_indexer_grpc_utils::{
     cache_operator::{CacheBatchGetStatus, CacheCoverageStatus, CacheOperator},
     chunk_transactions,
@@ -25,12 +24,13 @@ use lumio_indexer_grpc_utils::{
     time_diff_since_pb_timestamp_in_secs,
     types::RedisUrl,
 };
-use lumio_moving_average::MovingAverage;
+use aptos_moving_average::MovingAverage;
 use lumio_protos::{
     indexer::v1::{raw_data_server::RawData, GetTransactionsRequest, TransactionsResponse},
     transaction::v1::{transaction::TxnData, Transaction},
 };
 use lumio_transaction_filter::{BooleanTransactionFilter, Filterable};
+use futures::Stream;
 use prost::Message;
 use redis::Client;
 use std::{

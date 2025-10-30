@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{Context, Result};
+#[cfg(target_os = "linux")]
+use lumio_system_utils::profiling::start_cpu_profiling;
 use backtrace::Backtrace;
 use clap::Parser;
 use figment::{
     providers::{Env, Format, Yaml},
     Figment,
 };
-#[cfg(target_os = "linux")]
-use lumio_system_utils::profiling::start_cpu_profiling;
 use prometheus::{Encoder, TextEncoder};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 #[cfg(target_os = "linux")]
@@ -34,7 +34,7 @@ impl ServerArgs {
     {
         // Set up the server.
         setup_logging(None);
-        // setup_panic_handler();
+        setup_panic_handler();
         let config = load::<GenericConfig<C>>(&self.config_path)?;
         config
             .validate()
@@ -177,12 +177,12 @@ pub fn setup_logging(make_writer: Option<Box<dyn Fn() -> Box<dyn std::io::Write>
         .unwrap();
 
     let subscriber = tracing_subscriber::fmt()
-        // .json()
-        // .flatten_event(true)
+        .json()
+        .flatten_event(true)
         .with_file(true)
         .with_line_number(true)
         .with_thread_ids(true)
-        .with_target(true)
+        .with_target(false)
         .with_thread_names(true)
         .with_env_filter(env_filter);
 
