@@ -940,7 +940,6 @@ futures-sink = { git = "https://github.com/aptos-labs/futures-rs", branch = "bac
 futures-io = { git = "https://github.com/aptos-labs/futures-rs", branch = "backport" }
 futures-task = { git = "https://github.com/aptos-labs/futures-rs", branch = "backport" }
 futures-macro = { git = "https://github.com/aptos-labs/futures-rs", branch = "backport" }
-lumio-moving-average = { git = "ssh://git@github.com/pontem-network/lumio-indexer-processors.git", branch = "fix" }
 
 # There is a circular dependency between lumio-core, lumio-indexer-processor-sdk, and lumio-indexer-processors-v2,
 # so we cannot simply change the version and package for `jemalloc-sys` in one repo without running into conflicts.
