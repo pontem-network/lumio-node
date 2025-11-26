@@ -147,13 +147,8 @@ impl CliCommand<()> for InitTool {
             },
             Network::Testnet => {
                 profile_config.rest_url =
-                    Some("https://fullnode.testnet.lumiolabs.com".to_string());
-                // The faucet in testnet is only accessible with some kind of bypass.
-                // For regular users this can only really mean an auth token. So if
-                // there is no auth token set, we don't set the faucet URL. If the user
-                // is confident they want to use the testnet faucet without a token
-                // they can set it manually with `--network custom` and `--faucet-url`.
-                profile_config.faucet_url = None;
+                    Some("https://api.testnet.lumio.io".to_string());
+                profile_config.faucet_url = Some("https://faucet.testnet.lumio.io".to_string());
             },
             Network::Devnet => {
                 profile_config.rest_url = Some("https://fullnode.devnet.lumiolabs.com".to_string());

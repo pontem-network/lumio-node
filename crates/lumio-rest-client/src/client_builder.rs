@@ -25,7 +25,7 @@ impl LumioBaseUrl {
         match self {
             LumioBaseUrl::Mainnet => Url::from_str("https://api.mainnet.lumiolabs.com").unwrap(),
             LumioBaseUrl::Devnet => Url::from_str("https://api.devnet.lumiolabs.com").unwrap(),
-            LumioBaseUrl::Testnet => Url::from_str("https://api.testnet.lumiolabs.com").unwrap(),
+            LumioBaseUrl::Testnet => Url::from_str("https://api.testnet.lumio.io").unwrap(),
             LumioBaseUrl::Custom(url) => url.to_owned(),
         }
     }
